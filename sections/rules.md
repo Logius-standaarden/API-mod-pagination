@@ -34,6 +34,7 @@
         </dd>
         <dt>How to test</dt>
         <dd>
+            Verify that, if an endpoint supports pagination, it uses either page-number pagination or cursor pagination with the corresponding query parameters.
         </dd>
     </dl>
 </div>
@@ -64,6 +65,11 @@
         </dd>
         <dt>How to test</dt>
         <dd>
+            <p>Check all query parameters with the names <code>page</code>, <code>pageSize</code>, and <code>limit</code> that:
+            <ul>
+                <li>they have a <code>"schema"</code> with a <code>"default"</code> set and <code>"type"</code> set to <code>"integer"</code>.
+                <li>they have a <code>"maximum"</code> is set, or it is documented why that's not the case.
+            </ul>
         </dd>
     </dl>
 </div>
@@ -90,6 +96,7 @@
         </dd>
         <dt>How to test</dt>
         <dd>
+            Verify that, if an endpoint supports pagination, all <code>200</code> responses include a <code>Link</code> header in the <code>"headers"</code> field.
         </dd>
     </dl>
 </div>

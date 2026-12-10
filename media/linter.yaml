@@ -5,7 +5,7 @@ rules:
   #/pagination/limits
   nlgov:pagination:limit:schema:missing:
     severity: error
-    given: $.paths[*][*].parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))]
+    given: $.paths..parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))]
     then:
       - field: "schema"
         function: truthy
@@ -14,7 +14,7 @@ rules:
   #/pagination/limits
   nlgov:pagination:limit:default:
     severity: error
-    given: $.paths[*][*].parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))].schema
+    given: $.paths..parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))].schema
     then:
       - field: "default"
         function: truthy
@@ -23,7 +23,7 @@ rules:
   #/pagination/limits
   nlgov:pagination:limit:integer-type:missing:
     severity: error
-    given: $.paths[*][*].parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))].schema
+    given: $.paths..parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))].schema
     then:
       - field: "type"
         function: truthy
@@ -32,7 +32,7 @@ rules:
   #/pagination/limits
   nlgov:pagination:limit:integer-type:
     severity: error
-    given: $.paths[*][*].parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))].schema
+    given: $.paths..parameters[?(@.in == 'query' && (@.name == 'pageSize' || @.name == 'limit'))].schema
     then:
       - field: "type"
         function: enumeration
