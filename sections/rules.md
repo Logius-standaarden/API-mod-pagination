@@ -103,8 +103,8 @@
         <dd>
             <p>Verify that, if an endpoint supports pagination:
             <ul>
-                <li>a <code>200</code> response include a <code>Link</code> header in the <code>"headers"</code> field.
-                <li>all link targets in the <code>Link</code> header:
+                <li>a <code>200</code> response includes a <code>Link</code> header in the <code>"headers"</code> field.
+                <li>link targets (if present) <code>first</code>, <code>prev</code>, <code>next</code> and <code>last</code> in the <code>Link</code> header:
                     <ul>
                         <li>are absolute URLs
                         <li>preserve all query parameters and other parts of the URL of the pagination request, except for the query parameters <code>page</code> and <code>cursor</code>.
