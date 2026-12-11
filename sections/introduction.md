@@ -31,8 +31,8 @@ In order to support both collection categories, this module allows two paginatio
 When using page-number pagination for a collection C of size N, a segmented subset of C MUST be retrieved including the items `(page - 1) * pageSize` (start, inclusive) up to `page * pageSize` (end, exclusive).
 
 <code>page</code> MUST be 1-based and the items in the collection MUST be indexed 0-based.
-If the start is larger than N, an empty subset MUST be returned.
-Otherwise, if the end is larger than N, the items from start up to and including N MUST be returned.
+If the start is larger than N-1, an empty subset MUST be returned.
+Otherwise, if the end is larger than N, the items from start up to and including N-1 MUST be returned.
 
 <aside class="example">
 <p>Provided a collection C of size 26 (the Latin alphabet), the following table lists the appropriate subset of C that would be returned for a request with the query parameters set to the given values.
