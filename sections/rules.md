@@ -101,11 +101,14 @@
         </dd>
         <dt>How to test</dt>
         <dd>
-            <p>Verify that, if an endpoint supports pagination, that:
+            <p>Verify that, if an endpoint supports pagination:
             <ul>
-                <li>all <code>200</code> responses include a <code>Link</code> header in the <code>"headers"</code> field.
-                <li>all link targets in the Link header are absolute URLs
-                <li>all link targets preserve all query parameters and other parts of the URL of the pagination request, except for the query parameters <code>page</code> and <code>cursor</code>.
+                <li>a <code>200</code> response include a <code>Link</code> header in the <code>"headers"</code> field.
+                <li>all link targets in the <code>Link</code> header:
+                    <ul>
+                        <li>are absolute URLs
+                        <li>preserve all query parameters and other parts of the URL of the pagination request, except for the query parameters <code>page</code> and <code>cursor</code>.
+                    </ul>
             </ul>
         </dd>
     </dl>
