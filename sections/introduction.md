@@ -25,3 +25,70 @@ At the cost of complexity, cursor pagination is more robust by providing a point
 ## Pagination formats
 
 In order to support both collection categories, this module allows two pagination formats: page-number pagination (using `page` and `pageSize`) and cursor pagination (using `cursor` and `limit`).
+
+### Page-number pagination
+
+When using page-number pagination for a collection C of size N, a segmented subset of C MUST be retrieved including the items `(page - 1) * pageSize` (start, inclusive) up to `page * pageSize` (end, exclusive).
+
+<code>page</code> MUST be 1-based and the items in the collection MUST be indexed 0-based.
+If the start is larger than N-1, an empty subset MUST be returned.
+Otherwise, if the end is larger than N, the items from start up to and including N-1 MUST be returned.
+
+<aside class="example">
+<p>Provided a collection C of size 26 (the Latin alphabet), the following table lists the appropriate subset of C that would be returned for a request with the query parameters set to the given values.
+
+<table>
+    <thead>
+        <tr>
+            <th><code>page</code></th>
+            <th><code>pageSize</code></th>
+            <th>Returned subset</th>
+            <th>Subset size</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>5</td>
+            <td>[A, B, C, D, E]</td>
+            <td>5</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>5</td>
+            <td>[F, G, H, I, J]</td>
+            <td>5</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>5</td>
+            <td>[Z]</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>5</td>
+            <td>[]</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>25</td>
+            <td>[A, B, C, ..., Y]</td>
+            <td>25</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>30</td>
+            <td>[A, B, C, ..., Z]</td>
+            <td>26</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>30</td>
+            <td>[]</td>
+            <td>0</td>
+        </tr>
+    </tbody>
+</table>
+</aside>
