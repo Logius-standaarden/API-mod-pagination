@@ -89,8 +89,6 @@
             <p>A link relation that has no result (e.g. <code>prev</code> on the first page) MUST be omitted.
             <p class="note">The link relation types are part of the <a href="https://www.iana.org/assignments/link-relations/link-relations.xhtml">Link Relations registry</a> maintained by IANA.
             <p>A URI in a <a href="https://httpwg.org/specs/rfc8288.html#link-target">link target</a> MUST be an absolute URL and MUST preserve all query parameters of the pagination request except <code>page</code> and <code>cursor</code>.
-            <p class="note">In addition to pagination query parameters, other query parameters can be present such as to filter the collection.
-            Therefore, all links MUST resolve to segments of the same collection as if the pagination query parameters would not be present.
         </dd>
         <dt>Rationale</dt>
         <dd>
@@ -98,10 +96,17 @@
             <p>The link relation type <code>last</code> is optional, as determining it requires counting the collection, which can be a costly endeavour.
             <p>Dynamic collections, like feeds, can experience mutations at the head. These can cause inconsistency with page alignment when reached with <code>prev</code>. Therefore, the backwards link is merely optional for cursor pagination.
             <p>An absent link relation allows the client to recognise the limits of the collection, without having to resolve a value without a target.
+            <p>In addition to pagination query parameters, other query parameters can be present such as to filter the collection.
+            Therefore, all links MUST resolve to segments of the same collection as if the pagination query parameters would not be present.
         </dd>
         <dt>How to test</dt>
         <dd>
-            Verify that, if an endpoint supports pagination, all <code>200</code> responses include a <code>Link</code> header in the <code>"headers"</code> field.
+            <p>Verify that, if an endpoint supports pagination, that:
+            <ul>
+                <li>all <code>200</code> responses include a <code>Link</code> header in the <code>"headers"</code> field.
+                <li>all link targets in the Link header are absolute URLs
+                <li>all link targets preserve all query parameters and other parts of the URL of the pagination request, except for the query parameters <code>page</code> and <code>cursor</code>.
+            </ul>
         </dd>
     </dl>
 </div>
