@@ -87,6 +87,7 @@
                 <li>Cursor pagination MUST use link relation type <code>next</code> and MAY use <code>prev</code>.
             </ul>
             <p>A link relation that has no result (e.g. <code>prev</code> on the first page) MUST be omitted.
+            <p>A URI in a <a href="https://httpwg.org/specs/rfc8288.html#link-target">link target</a> MUST be an absolute URL and MUST preserve all query parameters of the pagination request except <code>page</code> and <code>cursor</code>, so that following a link returns the adjacent segment of the same result set.
             <p class="note">The link relation types are part of the <a href="https://www.iana.org/assignments/link-relations/link-relations.xhtml">Link Relations registry</a> maintained by IANA.
         </dd>
         <dt>Rationale</dt>
