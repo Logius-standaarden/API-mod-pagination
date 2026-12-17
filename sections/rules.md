@@ -6,6 +6,8 @@
 
 ## Rules
 
+<p class="note">Following <code><a href="https://gitdocumentatie.logius.nl/publicatie/api/adr/#/core/http-methods">/core/http-methods</a></code>, this module only support GET requests for retrieving resources. QUERY will be considered when it is added to the core [[[ADR]]].
+
 <div class="rule" id="/pagination/format" data-type="technical">
     <p class="rulelab">Use standard pagination format</p>
     <dl>
