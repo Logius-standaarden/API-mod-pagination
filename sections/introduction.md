@@ -19,7 +19,7 @@ If no mutation occurred between retrieving pages, sequential pages will have no 
 
 ## Dynamic collections
 
-All collections that are not considered static are defined as dynamic collections.
+Dynamic collections are collections that are not considered static.
 While a client jumps from one page to the next, an item may have been inserted or removed in the previous pages, causing a shift that results in an overlap or a gap, respectively.
 At the cost of complexity, cursor pagination is more robust by providing a pointer to a listed item for page boundaries which remain consistent even if the collection shifts.
 
