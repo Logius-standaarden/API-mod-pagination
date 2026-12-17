@@ -89,7 +89,8 @@
             <p>A link relation that has no result (e.g. <code>prev</code> on the first page) MUST be omitted.
             <p>
             <p class="note">The link relation types are part of the <a href="https://www.iana.org/assignments/link-relations/link-relations.xhtml">Link Relations registry</a> maintained by IANA.
-        </dd>A paginated response MAY include navigation links in the body in addition to the header.
+            <p>A paginated response MAY include navigation links in the body in addition to the header.
+        </dd>
         <dt>Rationale</dt>
         <dd>
             <p>A <code>Link</code> header provides clients with a convenient and consistent method of navigation.
