@@ -2,6 +2,8 @@ This document is part of the *Nederlandse API Strategie*.
 
 The Nederlandse API Strategie consists of [a set of distinct documents](https://developer.overheid.nl/communities/kennisplatform-apis/#api-strategie).
 
+<div class="remove-for-spellcheck">
+
 | Status           | Description & Link                                                                                               |
 |------------------|------------------------------------------------------------------------------------------------------------------|
 | Informative      | [Inleiding NL API Strategie](https://geonovum.github.io/KP-APIs/API-strategie-algemeen/Inleiding/)               |
@@ -12,6 +14,8 @@ The Nederlandse API Strategie consists of [a set of distinct documents](https://
 | Normative        | [NLgov Assurance profile for OAuth 2.0](https://gitdocumentatie.logius.nl/publicatie/api/oauth/)                 |
 | Normative        | [Digikoppeling REST API koppelvlak specificatie](https://gitdocumentatie.logius.nl/publicatie/dk/restapi/)       |
 | Normative module | [GEO module v1.0](https://gitdocumentatie.logius.nl/publicatie/api/mod-geo/1.0.2/)                               |
+
+</div>
 
 Before reading this document it is advised to gain knowledge of the informative documents, in particular the [Architecture](https://geonovum.github.io/KP-APIs/API-strategie-algemeen/Architectuur/).
 
