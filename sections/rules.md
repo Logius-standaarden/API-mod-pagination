@@ -26,6 +26,7 @@
                     </ul>
                 </li>
             </ul>
+            <p>A request without <code>page</code> or <code>cursor</code> MUST return the first page.
             <p class="note">An endpoint MAY define additional aliases such as, but not limited to, <code>size</code> or <code>offset</code> for backwards compatibility.
         </dd>
         <dt>Rationale</dt>
