@@ -108,7 +108,8 @@
     <dl>
         <dt>Statement</dt>
         <dd>
-            <p>Items in a paginated response MUST use deterministic ordering.
+            <p>Items in a paginated response MUST use deterministic ordering. The order must be a total order, also in the absence of a requested sort order.
+            <p>When the sort keys do not uniquely identify an item, a unique attribute (such as the identifier) MUST be used as the final sort key.
         </dd>
         <dt>Rationale</dt>
         <dd>
