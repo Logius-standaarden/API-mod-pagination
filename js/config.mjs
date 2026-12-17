@@ -6,7 +6,8 @@ loadRespecWithConfiguration({
   shortName: "mod-pagination",
   specType: "HR",
   specStatus: "WV",
-  prev: [],
+  publishVersion: [],
+  previousPublishVersion: [],
   spellcheck: false,
   editors: [
       {
