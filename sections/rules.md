@@ -88,7 +88,7 @@
             </ul>
             <p>A link relation that has no result (e.g. <code>prev</code> on the first page) MUST be omitted.
             <p class="note">The link relation types are part of the <a href="https://www.iana.org/assignments/link-relations/link-relations.xhtml">Link Relations registry</a> maintained by IANA.
-            <p>A URI in a <a href="https://httpwg.org/specs/rfc8288.html#link-target">link target</a> MUST be an absolute URL and MUST preserve all query parameters of the pagination request except <code>page</code> and <code>cursor</code>.
+            <p>A URI in a <a href="https://httpwg.org/specs/rfc8288.html#link-target">link target</a> MUST be an absolute URL and MUST preserve all query parameters of the pagination request except for position-defining query parameters, e.g. <code>page</code> and <code>cursor</code>.
         </dd>
         <dt>Rationale</dt>
         <dd>
@@ -107,7 +107,7 @@
                 <li>link targets (if present) <code>first</code>, <code>prev</code>, <code>next</code> and <code>last</code> in the <code>Link</code> header:
                     <ul>
                         <li>are absolute URLs
-                        <li>preserve all query parameters and other parts of the URL of the pagination request, except for the query parameters <code>page</code> and <code>cursor</code>.
+                        <li>preserve all query parameters and other parts of the URL of the pagination request, except for position-defining query parameters, e.g. <code>page</code> and <code>cursor</code>.
                     </ul>
             </ul>
         </dd>
