@@ -1,8 +1,8 @@
+<div class="remove-for-spellcheck">
+
 This document is part of the *Nederlandse API Strategie*.
 
 The Nederlandse API Strategie consists of [a set of distinct documents](https://developer.overheid.nl/communities/kennisplatform-apis/#api-strategie).
-
-<div class="remove-for-spellcheck">
 
 | Status           | Description & Link                                                                                               |
 |------------------|------------------------------------------------------------------------------------------------------------------|
