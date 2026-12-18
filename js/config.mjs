@@ -6,9 +6,9 @@ loadRespecWithConfiguration({
   shortName: "mod-pagination",
   specType: "HR",
   specStatus: "WV",
-  publishDate: "2026-06-01",
-  publishVersion: "0.0.0",
+  publishVersion: [],
   previousPublishVersion: [],
+  spellcheck: false,
   editors: [
       {
         "company" : "Logius",
