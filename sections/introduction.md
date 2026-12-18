@@ -10,15 +10,21 @@ A distinction between two categories of collections is used throughout this modu
 
 ## Static collections
 
-Static collections are stable or at least unlikely to change while a client is retrieving segments of the resources.
+<p class="note">This document deliberately does not define what static means.
+It depends on the use case and situation that the API is used for whether it is considered static.
+Static collections are typically stable or at least unlikely to change while a client is retrieving segments of the resources.
+
+<aside class="example">
+If a collection is updated once every 24 hours, it is possible that an update occurs in between two pagination requests from a client.
+However, the chance is low enough that the collection can still be considered as static.
+</aside>
+
 Page-number pagination would suffice for these collections.
 If no mutation occurred between retrieving pages, sequential pages will have no gaps or overlap, e.g. if item _n_ is the last of a page, item _n+1_ will be the first item on the next page.
 
-If a resource collection is not completely static, no pagination method is reliable for synchronisation.
-
 ## Dynamic collections
 
-Dynamic collections see frequent mutations.
+Dynamic collections are collections that are not considered static.
 While a client jumps from one page to the next, an item may have been inserted or removed in the previous pages, causing a shift that results in an overlap or a gap, respectively.
 At the cost of complexity, cursor pagination is more robust by providing a pointer to a listed item for page boundaries which remain consistent even if the collection shifts.
 
