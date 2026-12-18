@@ -27,6 +27,7 @@
                 </li>
             </ul>
             <p class="note">An endpoint MAY define additional aliases such as, but not limited to, <code>size</code> or <code>offset</code> for backwards compatibility.
+            <p class="note">Following <code><a href="https://gitdocumentatie.logius.nl/publicatie/api/adr/#/core/http-methods">/core/http-methods</a></code>, a paginated request can only be a GET request. QUERY will be considered when it is added to the core [[[ADR]]].
         </dd>
         <dt>Rationale</dt>
         <dd>
@@ -89,6 +90,7 @@
             <p>A link relation that has no result (e.g. <code>prev</code> on the first page) MUST be omitted.
             <p class="note">The link relation types are part of the <a href="https://www.iana.org/assignments/link-relations/link-relations.xhtml">Link Relations registry</a> maintained by IANA.
             <p>A URI in a <a href="https://httpwg.org/specs/rfc8288.html#link-target">link target</a> MUST be an absolute URL and MUST preserve all query parameters of the pagination request except for position-defining query parameters, e.g. <code>page</code> and <code>cursor</code>.
+            <p>A paginated response MAY include navigation links in the body in addition to the header.
         </dd>
         <dt>Rationale</dt>
         <dd>
